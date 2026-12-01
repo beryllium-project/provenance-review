@@ -500,8 +500,9 @@ if [[ -f $orchestrator ]] &&
     fail "orchestrator execute allowlist must not admit the publication gate"
 fi
 
-# PMR-122 (PMD-20261006-001): every agent profile pins the single project
-# model, and reasoning effort and context tier are stated invocation defaults.
+# PMR-122, as updated by PMR-175 (PMD-20261201-001): every agent profile pins
+# the default model, and reasoning effort and context tier are stated
+# invocation defaults.
 profile_count=0
 for profile_path in "$repository_root"/.github/agents/*.agent.md; do
     [[ -f $profile_path ]] || continue
@@ -522,7 +523,7 @@ for profile_path in "$repository_root"/.github/agents/*.agent.md; do
         fail "${profile_path#"$repository_root/"} must pin exactly model: claude-opus-5.5"
 done
 ((profile_count > 0)) || fail "no agent profiles found under .github/agents"
-invocation_defaults='model `claude-opus-5.5` with reasoning effort `max` and context tier `long_context` (`PMD-20261006-001`)'
+invocation_defaults='model `claude-opus-5.5` with reasoning effort `max` and context tier `long_context` (`PMD-20261201-001`)'
 for contract in \
     "$repository_root/.github/copilot-instructions.md" \
     "$orchestrator"; do
@@ -535,6 +536,49 @@ if [[ -f $orchestrator ]] &&
     grep -Fq -- 'Pass all three values for each specialist invocation.'; then
     fail "orchestrator must pass the invocation defaults to each specialist"
 fi
+
+# PMR-175 (PMD-20261201-001): the multi-model SOP replaces the one-model rule.
+if [[ -f $instructions ]]; then
+    [[ $(grep -c '^## Model and invocation defaults$' "$instructions") == 1 ]] ||
+        fail "instructions must contain exactly one ## Model and invocation defaults section"
+    flat_model_section=$(markdown_section "$instructions" \
+        '## Model and invocation defaults' | flatten_text)
+    for phrase in \
+        'it supersedes the one-model rule of `PMD-20261006-001`' \
+        'The default and the profile pins stay unless the responsible human directs otherwise.' \
+        'When the responsible human, or this repository'\''s own committed settings (its agent profiles, these instructions, or its Copilot settings, changed only by its owner), request it, harness, coding, review, security review, architecture, planning, and design work may use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`.' \
+        'may use `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as appropriate' \
+        'A mechanical-tier model does no other kind of work.' \
+        'a non-public model is called `unlisted`, with nothing else said about it' \
+        'Every model runs at the maximum reasoning effort and context tier that `PMD-20261201-001` lists for it' \
+        'Name any model other than the default on the launch itself' \
+        'the user-level hook fills an omitted model with the default' \
+        'There is no silent fallback' \
+        'A code or security review defaults, as appropriate, to a different model family from the work it reviews' \
+        'get one review round before commit, with no iteration loop' \
+        'Existing `reviews/PRV-*` packages are not rewritten to apply this SOP.'; do
+        [[ $flat_model_section == *"$phrase"* ]] ||
+            fail "model section must state: $phrase"
+    done
+fi
+require_flat_text .github/agents/provenance-review.agent.md \
+    'name that model on the launch itself with the maximum reasoning effort and context tier that `PMD-20261201-001` lists for it'
+require_flat_text README.md \
+    'Model use follows the multi-model SOP of `PMD-20261201-001`'
+for relative_path in \
+    .github/copilot-instructions.md \
+    "${agent_files[@]}" \
+    "$skill_file" \
+    README.md; do
+    [[ -f $repository_root/$relative_path ]] || continue
+    flat_policy_text=$(flatten_text <"$repository_root/$relative_path")
+    for superseded in \
+        'There is no role-specific model' \
+        'context tier `long_context` (`PMD-20261006-001`)'; do
+        [[ $flat_policy_text != *"$superseded"* ]] ||
+            fail "$relative_path must not keep the superseded one-model wording: $superseded"
+    done
+done
 
 # PMR-162 (PMD-20261125-002): publication wording keeps distribution,
 # promotion, evidence clearance, and actual visibility distinct, leaves the

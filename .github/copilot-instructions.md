@@ -18,14 +18,54 @@ publication gates remain authoritative.
 
 ## Model and invocation defaults
 
-Every session, agent, specialist, and task in this repository uses model
-`claude-opus-5.5` with reasoning effort `max` and context tier `long_context`
-(`PMD-20261006-001`). Each agent profile pins the model; reasoning effort and
-context tier are invocation defaults, set at launch and passed with the model
-for every specialist or task invocation. There is no role-specific model,
-lower effort, other context tier, or fallback; if that exact selection is
-unavailable, stop and report. Existing `reviews/PRV-*` packages are not
-rewritten to apply it.
+Model use follows the multi-model SOP of `PMD-20261201-001`, recorded from
+the responsible human's 2026-12-01 statement; it supersedes the one-model
+rule of `PMD-20261006-001`. By default, every session, agent, specialist, and
+task in this repository uses model `claude-opus-5.5` with reasoning effort
+`max` and context tier `long_context` (`PMD-20261201-001`), unless another
+model is chosen under the rules below. Each agent profile pins that model;
+reasoning effort and context tier are invocation defaults, set at launch and
+passed with the model for every specialist or task invocation. The default
+and the profile pins stay unless the responsible human directs otherwise.
+
+When the responsible human, or this repository's own committed settings (its
+agent profiles, these instructions, or its Copilot settings, changed only by
+its owner), request it, harness, coding, review, security review,
+architecture, planning, and design work may use `claude-fable-5.2`,
+`claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or
+`gemini-4-neon`. Mechanical tasks, meaning bounded, low-judgment work whose
+result is checked by inspection or a test, such as exact recorded edits,
+renames, formatting, searches, or running a fixed command and reporting its
+output, may use `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna`
+is their default, used as appropriate, and the default model may still do
+them. A mechanical-tier model does no other kind of work. The SOP also admits
+`unlisted` models, only as `PMD-20261201-001` provides; a non-public model is
+called `unlisted`, with nothing else said about it.
+
+Every model runs at the maximum reasoning effort and context tier that
+`PMD-20261201-001` lists for it, which is not always `max` and
+`long_context`; never lower either. Name any model other than the default on
+the launch itself, with that effort and context tier: the user-level hook
+fills an omitted model with the default, so a model chosen only by an agent
+profile or a `/subagents` preference is replaced. There is no silent
+fallback: if the chosen model or its maximum is unavailable, stop and report
+rather than substituting another model or a lower setting. While the
+installed user-level hook predates `PMD-20261201-001`, and so denies a launch
+that names a model in that record's table at its listed maximum, run that
+work, review rounds included, on the default and say so where it is
+recorded; the record treats this as its transition, not a substitution.
+
+A code or security review defaults, as appropriate, to a different model
+family from the work it reviews; a family is the vendor line that the model
+identifier's first segment names, such as `claude` or `gpt`. Complex coding
+and planning, such as a script, hook, or test change or a new policy record,
+get one review round before commit, with no iteration loop; routine
+reconciliation, record keeping, and mechanical work do not. Findings are
+fixed or recorded, and a review grants no gate. The `code-review` and
+`security-review` agent types follow the user's `/subagents` settings; while
+those require the default, a different-family review uses another agent type
+with its model named on the launch. Existing `reviews/PRV-*` packages are not
+rewritten to apply this SOP.
 
 ## Trust and execution boundary
 

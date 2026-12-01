@@ -37,9 +37,22 @@ and contribution-specific credit framing at a glance.
 
 ## Invocation
 
-Every session uses model `claude-opus-5.5` with reasoning effort `max` and
-context tier `long_context` (`PMD-20261006-001`). From this repository, start
-the project custom agent with:
+Model use follows the multi-model SOP of `PMD-20261201-001`; see
+`## Model and invocation defaults` in
+[.github/copilot-instructions.md](.github/copilot-instructions.md). By
+default every session uses model `claude-opus-5.5` with reasoning effort
+`max` and context tier `long_context`, and every agent profile pins that
+model. When the responsible human or this repository's own committed
+settings request it, harness, coding, review, security review, architecture,
+planning, and design work may use the SOP's other admitted models; mechanical
+tasks may use its mechanical-tier models, with `gpt-6-luna` as their default,
+used as appropriate. Any model other than the default runs at its maximum
+reasoning effort and context tier and is named on the launch itself. A code
+or security review defaults, as appropriate, to a different model family
+from the work it reviews, and complex coding and planning get one review
+round, with no iteration loop. A non-public model is called `unlisted`, with
+nothing else said about it. From this repository, start the project custom
+agent with:
 
 ```sh
 copilot --model claude-opus-5.5 --reasoning-effort max --context long_context --agent provenance-review
