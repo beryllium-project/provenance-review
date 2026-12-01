@@ -1,6 +1,6 @@
 # Provenance review handoff
 
-**Last updated:** 2026-11-26 (UTC)
+**Last updated:** 2026-12-01 (UTC)
 
 ## Overall position
 
@@ -29,14 +29,18 @@ human-readable lineage entry point.
 - Remote: public `origin` at
   `https://github.com/beryllium-project/provenance-review.git`, kept public by
   the responsible human (`PMD-20261012-002`); every push to it publishes
-- Repository history: `origin/main` is `5238a90`, which holds the `PMR-144`
-  and `PMR-122` work and return (pushed 2026-11-25 UTC; an anonymous read at
-  2026-11-25T01:23:26Z confirmed it); local `main` is 7 commits ahead, not
-  pushed: the package-inventory return below and its two addenda, the
-  `PMR-162` work and return, then the `PMR-066` work and return
+- Repository history: last-fetched `origin/main` is `f45f114`, the `PMR-066`
+  return. The Project Manager pushed the seven commits through it (the
+  package-inventory return and its two addenda, then the `PMR-162` and
+  `PMR-066` work and returns) on the responsible human's `publish both`
+  (`PMD-20261127-003`); this clone's remote-tracking ref records that push
+  at 2026-11-27T06:20:24Z. Local `main` is 2 commits ahead, not pushed: the
+  `PMR-175` work and return
 - Implementation: complete and validated
-- Model: every agent profile pins `claude-opus-5.5`; reasoning effort `max`
-  and context tier `long_context` are invocation defaults (`PMR-122`)
+- Model: the multi-model SOP of `PMD-20261201-001` (`PMR-175`); the default
+  stays `claude-opus-5.5` / `max` / `long_context`, and every agent profile
+  pins `claude-opus-5.5`; see `## Model and invocation defaults` in
+  `.github/copilot-instructions.md`
 - Project Manager tasking: `check Project Manager tasking` runs only the
   exact logical-entry resolver, the sole permitted sibling command
   (`PMR-066`); see `## Project Manager startup discovery` in
@@ -59,13 +63,10 @@ human-readable lineage entry point.
 
 ## Exact next action
 
-The Project Manager verifies the `PMR-066` work and return commits recorded
-below and closes `PMR-066`, and verifies and closes `PMR-162` from its own
-return below if it has not already done so. At Project Manager commit
-`af7340d`, which this session's packet binds, they were this component's
-only open requests. It has already recorded the responsible human's
-handling decision for the two public packages as `PMD-20261125-002` and
-closed `PMR-144` and `PMR-122`. Pushing the seven local commits publishes
+The Project Manager verifies the `PMR-175` work and return commits recorded
+below and closes `PMR-175`. At Project Manager commit `a7f7d36`, which this
+session's packet binds, it was this component's only open request;
+`PMR-066` and `PMR-162` are closed. Pushing the two local commits publishes
 them; that remains a separate responsible-human decision, through the
 publication gate and with a same-turn confirmation.
 
@@ -600,3 +601,141 @@ this component has no adopted hidden owner.
   is reported in the session's final response.
 - **Handoff correction:** This return also updates the current state, the
   exact next action, and the restart commands above.
+
+### PMR-175
+
+A later session, separate from every carry above, made this return. The
+Project Manager started it unattended under `PMD-20261127-001`; no human was
+present during it.
+
+| Related IDs | Result | Evidence | Validation | Repository state | Requested Project Manager action |
+| --- | --- | --- | --- | --- | --- |
+| `PMR-175`; `PMD-20261201-001` | `completed` | Work commit `d2cce31b3d06e6b42c89f251952a7017b8f9220a`; return commit `SELF`; work paths `.github/agents/provenance-review.agent.md`, `.github/copilot-instructions.md`, `README.md`, and `tests/validate-agent.sh`; return path `HANDOFF.md` | `bash ./tests/validate-agent.sh`: `validate-agent: OK`, exit 0, on the work tree before and after the review fixes and on the `SELF` tree; `bash -n tests/validate-agent.sh`: passed; `git diff --check`: passed; the new test against the unchanged `f45f114` tree gives 21 errors, all from the changed and new checks (2 from the updated `PMR-122` phrase, 19 from the `PMR-175` block), and no other failure; one review round (below); installed gate `audit --repo . --all-refs` at `d2cce31`: `PASS`, 3 refs, 242 items, exit 0; known failures: none | `main` / `origin/main`; at `SELF`, 2 ahead and 0 behind last-fetched `origin/main` `f45f114`, clean; no fetch or push; active session is `self` (this Project Manager-started unattended session) until it ends; it took no writer lock or reservation, so it releases none | Verify the work and return commits and close `PMR-175`; note the review sub-agent's two read-only Git commands in `security-reviewer` (below); do not infer a push or any human gate |
+
+- **Result detail:** `## Model and invocation defaults` in
+  `.github/copilot-instructions.md` now states the multi-model SOP of
+  `PMD-20261201-001`, which supersedes the one-model rule of
+  `PMD-20261006-001`. The default stays `claude-opus-5.5` / `max` /
+  `long_context`, every agent profile keeps its pin, and both stay unless
+  the responsible human directs otherwise. The record's six alternatives may
+  do harness, coding, review, security review, architecture, planning, and
+  design work when the responsible human or this repository's own committed
+  settings (agent profiles, instructions, or Copilot settings, changed only
+  by its owner) request them. Mechanical tasks may use the record's three
+  mechanical-tier models, with `gpt-6-luna` as their default, used as
+  appropriate, and a mechanical-tier model does no other work. `unlisted`
+  models are admitted only as the record provides, and a non-public model is
+  called `unlisted`, with nothing else said about it. Every model runs at
+  the maximum the record lists for it; a non-default model is named on the
+  launch itself, because the user-level hook fills an omitted model with the
+  default; there is no silent fallback, and the record's transition while an
+  older hook denies such a launch is stated. A code or security review
+  defaults, as appropriate, to a different model family, with the
+  `/subagents` caveat for different-family reviews, and complex coding and
+  planning get one review round before commit, with no iteration loop. The
+  `There is no role-specific model, ...` sentence is gone.
+- **Other paths:** The orchestrator passes all three values to each
+  specialist, names a requested alternative on the launch with its maximum,
+  and stops and reports to the human if the hook denies that launch or the
+  model or its maximum is unavailable. `README.md` `## Invocation`
+  summarizes the SOP and points to the section; its launch command still
+  names the default (`PMD-20261108-003`). The two specialist profiles
+  carried only their `model: claude-opus-5.5` pins, which stay.
+- **Contract test:** The `PMR-122` block's required invocation-defaults
+  phrase now cites `PMD-20261201-001`; its profile-pin check is unchanged. A
+  new `PMR-175` block requires exactly one model section stating thirteen
+  SOP statements, the orchestrator's launch-naming statement, and the README
+  pointer, and rejects the two superseded one-model phrases in the
+  instructions, the three profiles, the skill, and `README.md`.
+- **Unchanged by design:** No `reviews/PRV-*` package, skill, template,
+  script, test fixture, specialist profile, or source metadata changed, and
+  no publication, distribution, tasking, or trust rule changed. No
+  responsible-human question arose, so none is open from this request.
+- **Review round:** One round ran before the work commit, through
+  `rubber-duck` on `claude-opus-5.5` / `max` / `long_context`, named on the
+  launch. The SOP's default for this round is a different model family; it
+  was not used because the component instructions in force at the baseline
+  still admitted only `claude-opus-5.5`, and the packet keeps stricter
+  component-local instructions controlling. No different-family launch was
+  attempted, so no hook denial occurred. The round returned seven findings,
+  none blocking. The work commit fixes five: the README had made every
+  non-default model request-only; the orchestrator now stops on a hook
+  denial; the transition trigger is limited to the record's table models at
+  their listed maxima; the owner-only definition of committed settings is
+  added; and the `/subagents` caveat is added. The other two, the stale
+  current state and the content of this return, are applied here. There was
+  no second round.
+- **Review sub-agent deviation:** The reviewer reported that, beyond its
+  brief, it ran read-only `git status --short` and `git log -3` in the
+  sibling `security-reviewer` checkout, where that component's own `PMR-174`
+  session was running, and that it modified nothing. `git status` can
+  refresh a repository's index stat cache; this session did not inspect the
+  sibling further.
+- **Publication gate:** The `audit` above reads local refs only and ran as
+  a hygiene check on the new model text; it is neither evidence about a push
+  nor publication approval. `check` was not run, because nothing was pushed
+  and the packet states that this session's Git-level push block rewrites
+  push addresses.
+- **Carry record:** The packet
+  `workspace://project-manager/scratch/owner-auto/20261201T065107Z-provenance-review-PMR-175.75FgHY/packet.md`
+  matched its given SHA-256
+  `9c3714bb0dd162f9e160e40bc5aacfcbf943a2e26d73fc2e729d4d199105e138`, and
+  this repository's `HEAD` matched its expected
+  `f45f114240e1f0678b81d244593c827c9bae8a99`. The session's process command
+  line showed
+  `--model claude-opus-5.5 --reasoning-effort max --context long_context`
+  and deny rules for push, fetch, pull, remote, tag, and `gh`. The packet's
+  environment-variable resolver form is not the admitted form, so, as the
+  packet allows, the session ran the admitted logical-entry command from
+  `## Project Manager startup discovery` once at startup. It exited 0 and
+  bound the packet's Project Manager commit
+  `a7f7d3601ac10e98e7ea6c9b47d576622a6f33d9`, request blob
+  `4ce5d7231614e318be9446907543dc7056b6daac`, and startup SHA-256
+  `a9482547cf0676654ea535f4445831776246b41777d8fd5a431731aead03f3eb`, with
+  one row, `PMR-175`, assigned to `provenance-review`, whose action, basis,
+  and note match the packet. `workspace://SOT.md` hashed to that SHA-256.
+- **Inputs outside this repository:** Read-only file reads, listings, text
+  searches, and hashes covered only the packet, `workspace://SOT.md`, this
+  component's entry in `workspace://COMPONENTS.md`, the tasking view and
+  request table, `workspace://project-manager/components/provenance-review.md`,
+  `workspace://project-manager/templates/owner-return.md`,
+  `PMD-20261201-001`, `PMD-20261127-001`, `PMD-20261127-003`,
+  `PMD-20261006-001`, a listing of the decision records, text searches of
+  the Project Manager records for this component's `HEAD`, and, as wording
+  precedent only, the model text of `workspace://project-manager/README.md`,
+  the `project-manager` agent profile, and the parent
+  `.github/copilot-instructions.md`. Apart from the resolver, this session
+  ran no command in a parent or sibling repository and wrote no parent or
+  sibling file; the review sub-agent's deviation is above. The private
+  parent publication-gate notes were not read. The `cross-repo-collaboration`
+  skill was not loaded: the work applies a Project Manager decision record
+  and consumes no sibling research or analysis. The user-level
+  `beryllium-publication-gate` skill was loaded for its rule on model names
+  in public text.
+- **Commands in this repository:** Read-only Git inspection, a
+  `git archive` of `f45f114` extracted twice to temporary directories
+  outside the repository for the baseline runs (removed afterwards), the
+  maintained validation, the gate `audit` above, read-only process
+  inspection, and the two local commits.
+- **Baseline and session state:**
+  `f45f114240e1f0678b81d244593c827c9bae8a99` on clean `main`, 0 ahead and 0
+  behind last-fetched `origin/main` `f45f114`, with no Git lock, stash, or
+  additional worktree; `pwd` and `pwd -P` both gave this component's
+  registered direct-checkout entry. Read-only process inspection at
+  2026-12-01T06:51:55Z and again at 07:24:11Z found only this session's own
+  processes with a working directory in this component; the other Project
+  Manager-started sessions ran in `security-reviewer` (`PMR-174`) and
+  `communications` (`PMR-176`), and no `owner-session.sh`,
+  `owner-recovery.sh`, or `maintenance-reservation.sh` process ran. This
+  session is the sole writer until it ends. Any launcher lock or
+  reservation belongs to the Project Manager.
+- **Backup state:** `origin/main` remains
+  `f45f114240e1f0678b81d244593c827c9bae8a99` as last fetched. The two local
+  commits `d2cce31` and `SELF` have no backup. Pushing them publishes them
+  and needs its own gate run and the responsible human's same-turn
+  confirmation.
+- **Return commit:** `SELF`, the commit that adds this record; its full ID
+  is reported in the session's final response.
+- **Handoff correction:** This return also updates the last-updated date,
+  the repository-history and model lines of the current state, and the
+  exact next action above.
