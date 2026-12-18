@@ -32,15 +32,16 @@ When the responsible human, or this repository's own committed settings (its
 agent profiles, these instructions, or its Copilot settings, changed only by
 its owner), request it, harness, coding, review, security review,
 architecture, planning, and design work may use `claude-fable-5.2`,
-`claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or
-`gemini-4-neon`. Mechanical tasks, meaning bounded, low-judgment work whose
-result is checked by inspection or a test, such as exact recorded edits,
-renames, formatting, searches, or running a fixed command and reporting its
-output, may use `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna`
-is their default, used as appropriate, and the default model may still do
-them. A mechanical-tier model does no other kind of work. The SOP also admits
-`unlisted` models, only as `PMD-20261201-001` provides; a non-public model is
-called `unlisted`, with nothing else said about it.
+`claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`,
+`gpt-6.3-astra`, or `gemini-4-neon`. Mechanical tasks, meaning bounded,
+low-judgment work whose result is checked by inspection or a test, such as
+exact recorded edits, renames, formatting, searches, or running a fixed
+command and reporting its output, may use `mai-code-2`, `gpt-6-luna`, or
+`gpt-5.6-luna`; `gpt-6-luna` is their default, used as appropriate, and the
+default model may still do them. A mechanical-tier model does no other kind
+of work. The SOP also admits `unlisted` models, only as `PMD-20261201-001`
+provides; a non-public model is called `unlisted`, with nothing else said
+about it.
 
 Every model runs at the maximum reasoning effort and context tier that
 `PMD-20261201-001` lists for it, which is not always `max` and

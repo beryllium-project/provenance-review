@@ -537,7 +537,8 @@ if [[ -f $orchestrator ]] &&
     fail "orchestrator must pass the invocation defaults to each specialist"
 fi
 
-# PMR-175 (PMD-20261201-001): the multi-model SOP replaces the one-model rule.
+# PMR-175, as updated by PMR-181 (PMD-20261201-001): the multi-model SOP
+# replaces the one-model rule.
 if [[ -f $instructions ]]; then
     [[ $(grep -c '^## Model and invocation defaults$' "$instructions") == 1 ]] ||
         fail "instructions must contain exactly one ## Model and invocation defaults section"
@@ -546,7 +547,7 @@ if [[ -f $instructions ]]; then
     for phrase in \
         'it supersedes the one-model rule of `PMD-20261006-001`' \
         'The default and the profile pins stay unless the responsible human directs otherwise.' \
-        'When the responsible human, or this repository'\''s own committed settings (its agent profiles, these instructions, or its Copilot settings, changed only by its owner), request it, harness, coding, review, security review, architecture, planning, and design work may use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, or `gemini-4-neon`.' \
+        'When the responsible human, or this repository'\''s own committed settings (its agent profiles, these instructions, or its Copilot settings, changed only by its owner), request it, harness, coding, review, security review, architecture, planning, and design work may use `claude-fable-5.2`, `claude-fable-5.1`, `gpt-6.2-sol`, `gpt-5.6-sol`, `gpt-6.2-astra`, `gpt-6.3-astra`, or `gemini-4-neon`.' \
         'may use `mai-code-2`, `gpt-6-luna`, or `gpt-5.6-luna`; `gpt-6-luna` is their default, used as appropriate' \
         'A mechanical-tier model does no other kind of work.' \
         'a non-public model is called `unlisted`, with nothing else said about it' \
